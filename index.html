@@ -154,6 +154,13 @@ h1 em{padding-right:.04em}
 .big .sw{opacity:.14;transition:opacity .2s}
 html:not(.js) .big .sw,.big.lit .sw{opacity:1}
 .big em{letter-spacing:-.01em}
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:900px;margin-bottom:80px;align-items:start}
+.clip{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--s2);cursor:pointer;isolation:isolate;box-shadow:0 0 0 1px var(--line2),0 40px 80px -40px rgba(0,0,0,.95)}
+.clip:nth-child(even){margin-top:34px}
+.clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.clip:hover video,.clip:hover img{transform:scale(1.06)}
+.clip::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,4,7,.7),transparent 40%);pointer-events:none}
+.clip .lb{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nw{white-space:nowrap}
 .pill{display:inline-block;width:.66em;height:.9em;border-radius:.14em;overflow:hidden;vertical-align:-.08em;margin:0 .04em 0 .14em;background:var(--s2);position:relative;box-shadow:0 0 0 1px var(--line2),0 12px 30px -12px rgba(0,0,0,.9);transform:rotate(-4deg)}
 .pill[data-pill="1"]{transform:rotate(3deg)}
@@ -418,6 +425,10 @@ footer{padding:60px 0 0;overflow:hidden}
   .hero-ctas .btn{flex:1}
   .stmt{padding:120px 0 80px}
   .facts{margin-top:70px}
+  .clips{gap:8px;margin-bottom:50px}
+  .clip{border-radius:14px}
+  .clip:nth-child(even){margin-top:18px}
+  .clip .lb{left:8px;bottom:8px;font-size:9px}
   .fact{padding-right:14px}
   .fact+.fact{padding-left:14px}
   .grid{grid-template-columns:repeat(2,1fr);gap:30px 12px}
@@ -514,7 +525,8 @@ window.PORTFOLIO_CONFIG = {
 <!-- STATEMENT -->
 <section class="wrap stmt">
   <div class="stmt-label mono"><span>(01) The idea</span><span>Since 2018</span></div>
-  <p class="big" id="big">I make AI video <span class="nw">ads <span class="pill" data-pill="0"></span></span> for brands that want to look <em class="g">expensive,</em> without a crew, a studio or a reshoot. Every shot is <span class="nw">directed <span class="pill" data-pill="1"></span></span> by hand, every hook is built to <span class="nw">test, <span class="pill" data-pill="2"></span></span> and every ad is made to sell.</p>
+  <div class="clips" id="clips"></div>
+  <p class="big" id="big">I make AI video ads for brands that want to look <em class="g">expensive,</em> without a crew, a studio or a reshoot. Every shot is directed by hand, every hook is built to test, and every ad is made to sell.</p>
   <div class="facts">
     <div class="fact rv"><b><span data-count="videos">0</span><sup>+</sup></b><span>Ads produced and delivered</span></div>
     <div class="fact rv d1"><b><span data-count="brands">0</span></b><span>Brands and projects</span></div>
@@ -771,9 +783,10 @@ function resumeVisible(){
 
 /* ---------- statement pills + facts ---------- */
 (function(){
-  const pills=firstVert(featured.length>=3?featured:groups).slice(0,3);
-  $$(".pill").forEach((p,i)=>{ const it=pills[i]||pills[0]; if(it){ p.innerHTML=mediaHTML(it); } });
-  arm($("#big"));
+  const picks=firstVert(featured.length>=4?featured:groups).slice(0,4);
+  $("#clips").innerHTML=picks.map((it,i)=>{ const g=groups.find(x=>x.items.includes(it)); return `<div class="clip rv${i?" d"+i:""}" data-key="${esc(g.key)}" data-cursor="play">${mediaHTML(it)}<span class="lb mono">${esc(g.brand)}</span></div>`; }).join("");
+  arm($("#clips"));
+  $$("#clips .clip").forEach(c=>c.addEventListener("click",()=>openPlayer(groups.find(x=>x.key===c.dataset.key),0,groups)));
   const map={videos:groups.reduce((n,g)=>n+g.items.length,0),brands:new Set(groups.map(g=>norm(g.brand)).filter(b=>!NOTBRAND.test(b))).size};
   $$("[data-count]").forEach(el=>{
     const to=map[el.dataset.count]; el.textContent=to;
