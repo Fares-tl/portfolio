@@ -150,11 +150,13 @@ h1 em{padding-right:.04em}
    ========================================================= */
 .stmt{padding:170px 0 120px}
 .stmt-label{display:flex;justify-content:space-between;color:var(--di);margin-bottom:46px}
-.big{font-size:clamp(34px,4.5vw,74px);line-height:1.08;letter-spacing:-.04em;font-weight:450;max-width:1240px}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,96px);line-height:1.04;letter-spacing:-.015em;max-width:1280px}
 .big .sw{opacity:.14;transition:opacity .2s}
 html:not(.js) .big .sw,.big.lit .sw{opacity:1}
-.big em{letter-spacing:-.015em;font-size:1.08em}
-.pill{display:inline-block;width:1.9em;height:.92em;border-radius:999px;overflow:hidden;vertical-align:-.1em;margin:0 .08em;background:var(--s2);position:relative;box-shadow:0 0 0 1px var(--line2)}
+.big em{letter-spacing:-.01em}
+.nw{white-space:nowrap}
+.pill{display:inline-block;width:.66em;height:.9em;border-radius:.14em;overflow:hidden;vertical-align:-.08em;margin:0 .04em 0 .14em;background:var(--s2);position:relative;box-shadow:0 0 0 1px var(--line2),0 12px 30px -12px rgba(0,0,0,.9);transform:rotate(-4deg)}
+.pill[data-pill="1"]{transform:rotate(3deg)}
 .pill video,.pill img{width:100%;height:100%;object-fit:cover}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:110px;border-top:1px solid var(--line)}
 .fact{padding:30px 30px 0 0}
@@ -512,7 +514,7 @@ window.PORTFOLIO_CONFIG = {
 <!-- STATEMENT -->
 <section class="wrap stmt">
   <div class="stmt-label mono"><span>(01) The idea</span><span>Since 2018</span></div>
-  <p class="big" id="big">I make AI video ads <span class="pill" data-pill="0"></span> for brands that want to look <em class="g">expensive,</em> without a crew, a studio or a reshoot. Every shot is directed <span class="pill" data-pill="1"></span> by hand, every hook is built to test, <span class="pill" data-pill="2"></span> and every ad is made to sell.</p>
+  <p class="big" id="big">I make AI video <span class="nw">ads <span class="pill" data-pill="0"></span></span> for brands that want to look <em class="g">expensive,</em> without a crew, a studio or a reshoot. Every shot is <span class="nw">directed <span class="pill" data-pill="1"></span></span> by hand, every hook is built to <span class="nw">test, <span class="pill" data-pill="2"></span></span> and every ad is made to sell.</p>
   <div class="facts">
     <div class="fact rv"><b><span data-count="videos">0</span><sup>+</sup></b><span>Ads produced and delivered</span></div>
     <div class="fact rv d1"><b><span data-count="brands">0</span></b><span>Brands and projects</span></div>
@@ -1026,7 +1028,7 @@ if(HAS&&!reduce){
   const big=$("#big"); const kids=[...big.childNodes]; const frag=document.createDocumentFragment();
   kids.forEach(n=>{
     if(n.nodeType===3){ n.textContent.split(/(\s+)/).forEach(p=>{ if(!p) return; if(/^\s+$/.test(p)) frag.appendChild(document.createTextNode(" ")); else { const s=document.createElement("span"); s.className="sw"; s.textContent=p; frag.appendChild(s); } }); }
-    else { if(n.tagName==="EM"){ n.classList.add("sw"); } else if(n.classList&&n.classList.contains("pill")) n.classList.add("sw"); frag.appendChild(n); }
+    else { if(n.tagName==="EM"){ n.classList.add("sw"); } else if(n.classList&&(n.classList.contains("pill")||n.classList.contains("nw"))) n.classList.add("sw"); frag.appendChild(n); }
   });
   big.innerHTML=""; big.appendChild(frag);
   G.to($$(".sw",big),{opacity:1,stagger:.12,ease:"none",scrollTrigger:{trigger:big,start:"top 78%",end:"bottom 52%",scrub:true}});
